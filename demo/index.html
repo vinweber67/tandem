@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MakeItHappen — Démo Interactive Immobilier B2B2C</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- Bandeau de pilotage de la démo -->
+  <div class="demo-ribbon">
+    <div class="demo-ribbon-left">
+      <span class="demo-badge">Démo Interactive</span>
+      <span>Basculez en 1 clic entre le portail client co-brandé et le Studio Pro :</span>
+    </div>
+    <div class="mode-switcher" role="tablist">
+      <button class="mode-btn active" id="btnModeClient" onclick="setAppMode('client')">
+        👤 Cockpit Client (Co-brandé)
+      </button>
+      <button class="mode-btn" id="btnModePro" onclick="setAppMode('pro')">
+        🏢 Studio Pro (Multi-Dossiers)
+      </button>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       VUE 1 : COCKPIT CLIENT (CO-BRANDÉ PAR LE CHASSEUR)
+       ========================================================= -->
+  <div id="viewClient">
+    <header class="app-header">
+      <div class="brand-lockup">
+        <div class="brand-logo" id="clientBrandInitials">HC</div>
+        <div>
+          <div class="brand-title">
+            <span id="clientCabinetName">Horizon Chasse Immobilier</span>
+            <span class="badge badge-brand" style="margin-left: 8px;">Dossier Famille Martin</span>
+          </div>
+          <div class="brand-sub">
+            Achat + Rénovation • <span id="headerBienSummary">T3 78 m² • Lyon 6e</span> •
+            <span class="powered-by">Propulsé par MakeItHappen</span>
+          </div>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button class="btn btn-soft btn-sm" onclick="simulatePdfUpload('compromis')">
+          ✨ Déposer un PDF (Test IA)
+        </button>
+        <button class="btn btn-secondary btn-sm" onclick="setClientTab('communaute')">
+          👥 Cercle (3)
+        </button>
+      </div>
+    </header>
+
+    <nav class="nav-tabs">
+      <button class="nav-tab active" data-tab="timeline" onclick="setClientTab('timeline')">
+        🗺️ Timeline Dynamique <span class="tab-pill" id="pillStepsCount">12 étapes</span>
+      </button>
+      <button class="nav-tab" data-tab="passeport" onclick="setClientTab('passeport')">
+        🪪 Passeport Projet & IA <span class="tab-pill" id="pillHighlightsCount">3 highlights</span>
+      </button>
+      <button class="nav-tab" data-tab="budget" onclick="setClientTab('budget')">
+        💶 Budget & Devis <span class="tab-pill" id="pillBudgetStatus">372 k€ / 380 k€</span>
+      </button>
+      <button class="nav-tab" data-tab="communaute" onclick="setClientTab('communaute')">
+        🤝 Communauté & Cercle <span class="tab-pill">14 pairs</span>
+      </button>
+    </nav>
+
+    <main class="container">
+      <!-- KPIs Client -->
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-label">Avancement du parcours</div>
+          <div class="kpi-value" id="kpiProgressVal">42 %</div>
+          <div class="progress-track" style="margin-top: 8px;">
+            <div class="progress-fill" id="kpiProgressBar" style="width: 42%;"></div>
+          </div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Date estimée des clés</div>
+          <div class="kpi-value" id="kpiKeysDate">18 juil. 2027</div>
+          <div class="kpi-meta" id="kpiKeysDelta">Acte authentique dans 68 jours</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Budget engagé / prévu</div>
+          <div class="kpi-value" id="kpiBudgetVal">372 400 €</div>
+          <div class="kpi-meta" id="kpiBudgetMeta">Marge restante : +7 600 €</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Prochaine échéance critique</div>
+          <div class="kpi-value" style="font-size: 17px;" id="kpiNextDeadline">Condition prêt : 22 mai</div>
+          <div class="kpi-meta" id="kpiDeadlineBadge"><span class="badge badge-warning">Dans 18 jours</span></div>
+        </div>
+      </div>
+
+      <!-- Bannière d'alerte dynamique -->
+      <div id="dynamicAlertBanner" class="alert-banner alert-warning hidden"></div>
+
+      <!-- TAB 1 : TIMELINE DYNAMIQUE -->
+      <section id="tab-timeline">
+        <div class="simulator-bar">
+          <div>
+            <div style="font-weight: 700; font-size: 14px;">⏱️ Simulateur de chemin critique (Recalcul en direct)</div>
+            <div style="font-size: 12.5px; color: var(--text-light);">
+              Testez l'impact d'un aléa bancaire : toute la timeline aval se met à jour automatiquement.
+            </div>
+          </div>
+          <div class="sim-controls">
+            <label style="font-size: 13px; font-weight: 600;">
+              Retard offre de prêt : <span id="delayDaysLabel" style="color: var(--brand);">0 jour</span>
+            </label>
+            <input type="range" id="delaySlider" min="0" max="25" value="0" oninput="setBankDelay(this.value)" />
+            <button class="btn btn-secondary btn-sm" onclick="setBankDelay(0)">Réinitialiser</button>
+          </div>
+        </div>
+
+        <div class="split-layout">
+          <div id="timelineList"></div>
+          <div id="stepDetailPanel" class="detail-panel"></div>
+        </div>
+      </section>
+
+      <!-- TAB 2 : PASSEPORT PROJET & EXTRACTION IA -->
+      <section id="tab-passeport" class="hidden">
+        <div class="passport-grid">
+          <div class="card">
+            <div class="card-title">
+              <span>🪪 Passeport Projet Immobilier (Continuité de la donnée)</span>
+              <span class="badge badge-info">Modifiez un champ → la timeline s'adapte</span>
+            </div>
+            <p class="card-sub">
+              Chaque information saisie ici est réutilisée automatiquement : filtrage des étapes, calcul des frais de notaire, aides éligibles et briefs partenaires pré-remplis.
+            </p>
+
+            <div class="form-grid">
+              <div class="field">
+                <label>Type de projet</label>
+                <select id="ppTypeProjet" onchange="updatePassport('typeProjet', this.value)">
+                  <option value="rp">Résidence Principale</option>
+                  <option value="locatif">Investissement Locatif (LMNP)</option>
+                </select>
+              </div>
+              <div class="field">
+                <label>Budget global maximum (€)</label>
+                <input type="number" id="ppBudgetMax" value="380000" step="5000" onchange="updatePassport('budgetMax', Number(this.value))" />
+              </div>
+              <div class="field">
+                <label>Adresse / Quartier du bien</label>
+                <input type="text" id="ppAdresse" value="42 Rue Vendôme, 69006 Lyon" onchange="updatePassport('adresse', this.value)" />
+              </div>
+              <div class="field">
+                <label>Surface (m²)</label>
+                <input type="number" id="ppSurface" value="78" onchange="updatePassport('surface', Number(this.value))" />
+              </div>
+              <div class="field">
+                <label>Classe DPE</label>
+                <select id="ppDpe" onchange="updatePassport('dpe', this.value)">
+                  <option value="F" selected>DPE F (Passoire — Aides MaPrimeRénov')</option>
+                  <option value="E">DPE E (Rénovation conseillée)</option>
+                  <option value="C">DPE C (Bon niveau)</option>
+                  <option value="B">DPE B (Très performant)</option>
+                </select>
+              </div>
+              <div class="field">
+                <label>Prix d'achat FAI (€)</label>
+                <input type="number" id="ppPrixFai" value="305000" step="1000" onchange="updatePassport('prixFai', Number(this.value))" />
+              </div>
+            </div>
+
+            <div style="margin-top: 16px;">
+              <div class="toggle-row">
+                <div>
+                  <div style="font-weight: 600; font-size: 13.5px;">Bien en copropriété</div>
+                  <div style="font-size: 12px; color: var(--text-light);">Active l'étape « Audit PV d'AG & charges »</div>
+                </div>
+                <input type="checkbox" id="ppCopro" checked onchange="updatePassport('copropriete', this.checked)" style="width:18px; height:18px; accent-color: var(--brand);" />
+              </div>
+              <div class="toggle-row">
+                <div>
+                  <div style="font-weight: 600; font-size: 13.5px;">Travaux prévus après l'achat</div>
+                  <div style="font-size: 12px; color: var(--text-light);">Active la phase Travaux, devis artisans et suivi chantier</div>
+                </div>
+                <input type="checkbox" id="ppTravaux" checked onchange="updatePassport('travaux', this.checked)" style="width:18px; height:18px; accent-color: var(--brand);" />
+              </div>
+            </div>
+
+            <div id="locatifBox" class="info-box hidden" style="border: 1px solid #bfdbfe; background: var(--info-soft);">
+              <div class="info-box-title" style="color: var(--info);">📊 Projection Locative (Activée automatiquement)</div>
+              <div id="locatifStats" style="font-size: 13px; color: #1e3a8a;"></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-title">✨ Extraction IA & Highlights Outils</div>
+            <p class="card-sub">
+              Déposez un PDF ou transférez un e-mail : l'IA extrait les risques, montants et dates critiques directement dans votre timeline.
+            </p>
+            <div style="display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px;">
+              <button class="btn btn-primary btn-sm" onclick="simulatePdfUpload('compromis')">
+                📄 Importer Compromis.pdf
+              </button>
+              <button class="btn btn-secondary btn-sm" onclick="simulatePdfUpload('pv_ag')">
+                📄 Importer PV_AG_2026.pdf
+              </button>
+            </div>
+            <div id="aiLoader" class="alert-banner alert-info hidden" style="margin-bottom: 12px;">
+              <span>⏳ Analyse IA du document en cours… extraction des dates et risques…</span>
+            </div>
+            <div id="highlightsList"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 3 : BUDGET -->
+      <section id="tab-budget" class="hidden">
+        <div class="card" style="margin-bottom: 20px;">
+          <div class="card-title">
+            <span>💶 Pilotage Budget Global (Acquisition + Travaux)</span>
+            <span class="badge badge-brand">Relié en direct au Passeport & au choix DIY / DFY</span>
+          </div>
+          <p class="card-sub">
+            Testez l'arbitrage <strong>Faire soi-même (DIY)</strong> vs <strong>Sous-traiter (DFY)</strong> sur un lot travaux pour voir l'impact immédiat sur le budget et les délais.
+          </p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Poste de dépense</th>
+                  <th>Statut</th>
+                  <th>Mode</th>
+                  <th>Prévisionnel</th>
+                  <th>Engagé / Devis</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="budgetTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 4 : COMMUNAUTÉ & CERCLE -->
+      <section id="tab-communaute" class="hidden">
+        <div class="card" style="margin-bottom: 20px;">
+          <div class="card-title">
+            <span>🤝 Mon Cercle d'Accompagnement (Espace Privé)</span>
+            <button class="btn btn-primary btn-sm" onclick="inviteCircleMember()">+ Inviter un proche / pro</button>
+          </div>
+          <p class="card-sub">Partagez la bonne information aux bonnes personnes sans multiplier les groupes WhatsApp.</p>
+          <div id="circleList" style="display: flex; gap: 12px; flex-wrap: wrap;"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">
+            <span>🧭 Acquéreurs à la même étape que vous (Opt-in • Anonymisé)</span>
+            <span class="badge badge-success">Zéro démarchage concurrent</span>
+          </div>
+          <p class="card-sub">
+            Capitalisez sur les délais réels, coûts travaux au m² et retours d'expérience des membres actuellement sur l'étape <strong>Financement & Devis travaux</strong>.
+          </p>
+          <div class="peer-grid" id="peersGrid"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- =========================================================
+       VUE 2 : STUDIO PRO (ESPACE DU CHASSEUR IMMOBILIER)
+       ========================================================= -->
+  <div id="viewPro" class="hidden">
+    <header class="app-header">
+      <div class="brand-lockup">
+        <div class="brand-logo" id="proBrandInitials">HC</div>
+        <div>
+          <div class="brand-title">
+            Studio Pro — <span id="proCabinetName">Horizon Chasse Immobilier</span>
+          </div>
+          <div class="brand-sub">Pilotez vos clients, personnalisez vos parcours et connectez vos partenaires</div>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button class="btn btn-secondary btn-sm" onclick="setAppMode('client')">
+          👁️ Prévisualiser le Cockpit Client
+        </button>
+        <button class="btn btn-primary btn-sm" onclick="showToast('Nouveau lien magique client copié dans le presse-papiers !')">
+          + Inviter un nouveau client
+        </button>
+      </div>
+    </header>
+
+    <main class="container">
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-label">Dossiers actifs</div>
+          <div class="kpi-value">8 clients</div>
+          <div class="kpi-meta">5 RP • 3 Investissements locatifs</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Alertes chemin critique</div>
+          <div class="kpi-value" style="color: var(--danger);">2 dossiers</div>
+          <div class="kpi-meta">Conditions suspensives à surveiller</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Temps suivi économisé</div>
+          <div class="kpi-value" style="color: var(--success);">16 h / mois</div>
+          <div class="kpi-meta">-54 % de messages « On en est où ? »</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Partenaires sollicités (DFY)</div>
+          <div class="kpi-value">11 briefs</div>
+          <div class="kpi-meta">100 % pré-remplis depuis le Passeport</div>
+        </div>
+      </div>
+
+      <div class="studio-grid">
+        <div class="card">
+          <div class="card-title">
+            <span>📋 Mes Dossiers Clients en Cours</span>
+            <span class="badge badge-neutral">Vue temps réel</span>
+          </div>
+          <p class="card-sub">Repérez instantanément les dossiers qui nécessitent votre attention.</p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Client & Projet</th>
+                  <th>Étape actuelle</th>
+                  <th>Avancement</th>
+                  <th>Statut délai</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody id="proClientsTable"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div style="display: flex; flex-direction: column; gap: 20px;">
+          <!-- Co-branding live -->
+          <div class="card">
+            <div class="card-title">🎨 Co-Branding en Direct (Test Démo)</div>
+            <p class="card-sub">
+              Tapez le nom de votre cabinet et choisissez votre couleur : le Cockpit Client se met à jour immédiatement.
+            </p>
+            <div class="field" style="margin-bottom: 12px;">
+              <label>Nom de votre cabinet</label>
+              <input type="text" id="inputCabinetName" value="Horizon Chasse Immobilier" oninput="updateBranding(this.value, null)" />
+            </div>
+            <div class="field">
+              <label>Couleur de marque</label>
+              <div class="color-swatches" id="colorSwatches">
+                <button class="swatch active" style="background: #0f4c5c;" onclick="updateBranding(null, '#0f4c5c', this)"></button>
+                <button class="swatch" style="background: #1e3a8a;" onclick="updateBranding(null, '#1e3a8a', this)"></button>
+                <button class="swatch" style="background: #065f46;" onclick="updateBranding(null, '#065f46', this)"></button>
+                <button class="swatch" style="background: #7c2d12;" onclick="updateBranding(null, '#7c2d12', this)"></button>
+                <button class="swatch" style="background: #4c1d95;" onclick="updateBranding(null, '#4c1d95', this)"></button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Partenaires du Pro -->
+          <div class="card">
+            <div class="card-title">
+              <span>🤝 Mes Partenaires Prioritaires (DFY)</span>
+              <span class="badge badge-success">Affichés en 1er</span>
+            </div>
+            <p class="card-sub">Vos partenaires reçoivent les demandes pré-remplies de vos clients.</p>
+            <div id="proPartnersList" style="display: flex; flex-direction: column; gap: 8px;"></div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Toast notification -->
+  <div id="toast" class="toast"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
