@@ -1,6 +1,6 @@
 # Cible Pro n°1 & Parcours Immobilier de Référence (V1)
 
-Ce document tranche le choix du **premier segment de professionnels** à conquérir pour MakeItHappen et détaille le **parcours immobilier de référence** (données du Passeport Projet, étapes, règles conditionnelles, budget, DIY/DWY/DFY et highlights).
+Ce document tranche le choix du **premier segment de professionnels** à conquérir pour Tandem et détaille le **parcours immobilier de référence** (données du Passeport Projet, étapes, règles conditionnelles, budget, DIY/DWY/DFY et highlights).
 
 ---
 
@@ -28,7 +28,7 @@ Pour réussir un lancement B2B2C, le premier métier ciblé doit cumuler **une d
 3. **Un ROI commercial immédiat pour le Pro** :
    - Sur un mandat à 7 000 € – 12 000 €, montrer un **Cockpit Projet co-brandé** dès le rendez-vous découverte augmente le taux de signature du mandat.
    - Centraliser les pièces, le budget et les prochaines étapes fait gagner **3 à 6 heures par semaine** en messages WhatsApp et relances.
-4. **Une passerelle naturelle vers la cible n°2 (Architectes d'intérieur / MOE)** : sur presque tous les achats avec travaux, le chasseur passe le relais à un architecte/MOE à l'étape 5. En l'invitant dans le dossier MakeItHappen, vous acquérez organiquement votre 2e segment pro !
+4. **Une passerelle naturelle vers la cible n°2 (Architectes d'intérieur / MOE)** : sur presque tous les achats avec travaux, le chasseur passe le relais à un architecte/MOE à l'étape 5. En l'invitant dans le dossier Tandem, vous acquérez organiquement votre 2e segment pro !
 
 > [!NOTE]
 > **Alternative pertinente** : si vous disposez déjà d'un réseau personnel fort chez les **Architectes d'intérieur / Maîtres d'œuvre**, c'est un excellent second choix (la douleur budget + planning + artisans y est extrême). Le moteur produit reste identique à 90 % ; seul le template par défaut change.

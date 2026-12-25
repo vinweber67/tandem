@@ -1,4 +1,4 @@
-# Blueprint Immobilier B2B2C — MakeItHappen
+# Blueprint Immobilier B2B2C — Tandem
 
 > [!IMPORTANT]
 > **Le pivot stratégique B2B2C** : Au lieu de courir après des particuliers qui n'achètent un bien que tous les 7 à 10 ans, **vos clients payants sont les professionnels de l'immobilier**. Ils créent leurs parcours sur la plateforme, passent l'abonnement dans leurs charges, et embarquent tous leurs clients. Vous obtenez ainsi un **effet de levier massif** : acquisition quasi gratuite des particuliers, parcours crédibles dès le jour 1, et accumulation rapide de données réelles.
@@ -31,7 +31,7 @@ flowchart TD
 
 - **Constructeur de parcours (Templates)** : créer des modèles réutilisables (ex. *Achat résidence principale*, *Investissement locatif LMNP avec travaux*, *Rénovation énergétique*) avec étapes, checklists, bonnes questions, vidéos/podcasts maison et règles conditionnelles (*« Si bien en copropriété → afficher l'étape analyse des PV d'AG »*).
 - **Cockpit Multi-Clients** : vue consolidée de tous les dossiers en cours avec alertes de blocage (*« Dossier Martin : offre de prêt en retard de 8 jours par rapport à la date butoir du compromis »*).
-- **Co-branding** : logo et couleurs du pro sur le portail client, avec mention discrète *« Propulsé par MakeItHappen »* (moteur de viralité auprès des autres pros impliqués dans le dossier).
+- **Co-branding** : logo et couleurs du pro sur le portail client, avec mention discrète *« Propulsé par Tandem »* (moteur de viralité auprès des autres pros impliqués dans le dossier).
 - **Annuaire de partenaires privés** : le pro peut brancher son propre réseau (courtier, artisan, comptable) sur les boutons **Sous-traiter / Se faire aider** de ses parcours — ou s'appuyer sur la marketplace de la plateforme si besoin.
 
 ### B. Le « Cockpit Projet » (Pour le client particulier / investisseur)
@@ -85,7 +85,7 @@ Voici comment le **Passeport Projet** et les **Highlights** éliminent les ressa
 1. **Hyper-ciblage initial** : démarrez sur **1 seul métier** parmi les plus mûrs digitalement et qui accompagnent de bout en bout. Les 2 meilleurs candidats :
    - **Les sociétés d'investissement locatif clé en main / chasseurs immobiliers** (processus très répétitif, clients exigeants souvent à distance, forte valeur du suivi).
    - **Les architectes d'intérieur / maîtres d'œuvre** (suivi budget + planning + artisans = douleur quotidienne maximale).
-2. **Offre « Pro Fondateur » (Concierge)** : proposez à 10–15 pros de **digitaliser gratuitement leur parcours actuel** dans MakeItHappen en 1 semaine, en échange d'un tarif bloqué à vie (-50 %) et de leur feedback avec leurs 5 prochains clients.
+2. **Offre « Pro Fondateur » (Concierge)** : proposez à 10–15 pros de **digitaliser gratuitement leur parcours actuel** dans Tandem en 1 semaine, en échange d'un tarif bloqué à vie (-50 %) et de leur feedback avec leurs 5 prochains clients.
 3. **Effet cheval de Troie** : chaque dossier géré sur la plateforme expose 3 à 6 autres pros (notaire, courtier, artisan, agent) via le partage de lien et les briefs pré-remplis → acquisition organique de la prochaine vague de pros.
 
 ---
@@ -101,7 +101,7 @@ Pour bâtir vite et proprement avec une équipe d'agents IA, il faut une **stack
   1. Adapter une timeline selon le Passeport Projet ;
   2. Extraire automatiquement les *highlights* (dates, montants, diagnostics) depuis un PDF (compromis, DPE, devis) ;
   3. Générer les « bonnes questions » contextuelles par étape.
-- **Intégrations (Phase 2)** : adresse e-mail dédiée par projet (`projet-xyz@inbound.makeithappen.fr`) pour transférer un devis ou un mail de banque et le transformer automatiquement en *highlight* dans la timeline (beaucoup plus simple et universel que 20 intégrations API dès le jour 1 !).
+- **Intégrations (Phase 2)** : adresse e-mail dédiée par projet (`projet-xyz@inbound.entandem.fr`) pour transférer un devis ou un mail de banque et le transformer automatiquement en *highlight* dans la timeline (beaucoup plus simple et universel que 20 intégrations API dès le jour 1 !).
 
 ### Découpage en 4 Sprints pour le MVP
 | Sprint | Livrable concret | Valeur testable immédiatement |

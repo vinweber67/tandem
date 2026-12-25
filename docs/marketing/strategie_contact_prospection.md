@@ -65,7 +65,7 @@ J'ai découvert [Nom du cabinet] et votre accompagnement sur [Ville / spécialit
 
 En échangeant avec plusieurs chasseurs immobiliers, le même irritant revient sans cesse : le suivi client finit éclaté entre WhatsApp, Google Drive et Excel, avec beaucoup de temps perdu à rassurer l'acheteur sur les délais (prêt, notaire, travaux).
 
-Je développe MakeItHappen : un « cockpit projet » co-brandé qui transforme votre méthode en une timeline dynamique pour vos clients, avec suivi budget et extraction automatique des dates clés depuis le compromis ou les diagnostics.
+Je développe Tandem : un « cockpit projet » co-brandé qui transforme votre méthode en une timeline dynamique pour vos clients, avec suivi budget et extraction automatique des dates clés depuis le compromis ou les diagnostics.
 
 Nous sélectionnons 10 cabinets fondateurs pour co-construire la V1 : on digitalise gratuitement votre parcours type à vos couleurs, et vous bénéficiez de -50 % à vie si l'outil vous convainc.
 

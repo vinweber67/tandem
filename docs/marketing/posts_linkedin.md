@@ -1,4 +1,4 @@
-# Posts LinkedIn — Lancement MakeItHappen (Cible : Chasseurs Immo & Investissement Clé en Main)
+# Posts LinkedIn — Lancement Tandem (Cible : Chasseurs Immo & Investissement Clé en Main)
 
 Voici **4 posts prêts à publier**, pensés pour être postés sur 2 à 3 semaines afin de créer de la crédibilité, susciter des réactions de chasseurs immobiliers et recruter vos **10 premiers « Pros Fondateurs »**.
 
@@ -53,7 +53,7 @@ Il s'adapte en temps réel : si un bouchon apparaît, l'heure d'arrivée se reca
 
 Pourtant, sur un achat immobilier (6 à 12 mois, 8 intervenants, des centaines de milliers d'euros), tout est encore statique.
 
-Voici ce que nous sommes en train de bâtir avec MakeItHappen :
+Voici ce que nous sommes en train de bâtir avec Tandem :
 
 1️⃣ La continuité de l'information (le Passeport Projet)
 L'adresse, la surface, le DPE, le budget et les dates du compromis sont saisis une seule fois. Ils alimentent automatiquement la suite : alertes légales, budget travaux, et briefs pré-remplis pour vos partenaires (courtier, artisan, comptable).
@@ -85,7 +85,7 @@ Depuis plusieurs semaines, j'échange avec des pros de l'achat immobilier. Le m�
 • La difficulté de montrer toute la valeur de son accompagnement au moment de signer le mandat.
 • Aucun outil pensé pour le *parcours acheteur* de A à Z (du cadrage jusqu'à la fin des travaux).
 
-Nous lançons le programme « Pro Fondateur » sur MakeItHappen (limité à 10 cabinets).
+Nous lançons le programme « Pro Fondateur » sur Tandem (limité à 10 cabinets).
 
 Concrètement, ce que je vous propose :
 ✅ On digitalise gratuitement votre parcours client type ensemble en 1 semaine.

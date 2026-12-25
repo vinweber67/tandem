@@ -1,4 +1,4 @@
-# Conception Produit & Marketing — MakeItHappen
+# Conception Produit & Marketing — Tandem
 
 > [!IMPORTANT]
 > **L'idée maîtresse** : Construire le **« Waze des grands projets »**. Une plateforme qui transforme un projet complexe (plein d'inconnues, de délais flous et d'outils dispersés) en un itinéraire vivant, alimenté par l'IA et calibré en temps réel par l'expérience de ceux qui viennent de parcourir la même route.
@@ -14,7 +14,7 @@ Aujourd'hui, quelqu'un qui lance un projet (rénover une maison, créer une entr
 4. **La solitude face aux blocages** : au moment de faire un choix difficile, il ne sait pas s'il doit le faire lui-même, se faire accompagner ou déléguer.
 
 ### La promesse différenciante
-| Approche classique | Approche **MakeItHappen** |
+| Approche classique | Approche **Tandem** |
 | :--- | :--- |
 | Checklist statique (Notion, Trello) | **Timeline dynamique** qui recalcule dates et étapes selon votre avancement réel |
 | Contenu générique et daté | **Base de connaissance vivante** enrichie par les parcours réels de la communauté |

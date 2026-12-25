@@ -1,5 +1,5 @@
 // =========================================================================
-// MakeItHappen — Moteur de Démo Interactive (Immobilier B2B2C)
+// Tandem — Moteur de Démo Interactive (Immobilier B2B2C)
 // =========================================================================
 
 const state = {

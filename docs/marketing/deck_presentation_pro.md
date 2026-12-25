@@ -1,4 +1,4 @@
-# Deck de Présentation Commerciale — MakeItHappen (Cible : Pros de l'Immobilier)
+# Deck de Présentation Commerciale — Tandem (Cible : Pros de l'Immobilier)
 
 Ce deck de **10 slides** est conçu pour un **appel découverte / démo de 20 minutes** avec un chasseur immobilier ou un dirigeant de cabinet d'investissement locatif clé en main.
 
@@ -8,7 +8,7 @@ Ce deck de **10 slides** est conçu pour un **appel découverte / démo de 20 mi
 ---
 
 ## Slide 1 — Couverture
-- **Titre** : **MakeItHappen** — Le Cockpit Projet de vos acquéreurs
+- **Titre** : **Tandem** — Le Cockpit Projet de vos acquéreurs
 - **Sous-titre** : Offrez à chaque client le « Waze » de son achat immobilier. Signez plus de mandats, divisez par 2 le temps de suivi et sécurisez vos dossiers.
 - **Visuel** : Mockup épuré d'une interface web co-brandée (logo d'un cabinet fictif en haut à gauche + timeline claire + jauge budget).
 - *À dire à l'oral* : « Merci pour votre temps. Je ne vais pas vous montrer un CRM de plus, mais une nouvelle façon de piloter et de valoriser l'expérience de vos acquéreurs de A à Z. »
@@ -101,6 +101,6 @@ Ce deck de **10 slides** est conçu pour un **appel découverte / démo de 20 mi
 - **Titre** : Testons-le sur votre prochain dossier client.
 - **Contenu (3 étapes simples)** :
   1. **Aujourd'hui** : vous m'envoyez votre trame actuelle (même un simple doc ou une liste d'étapes).
-  2. **Sous 5 jours** : je vous livre votre 1er parcours digitalisé à vos couleurs dans MakeItHappen.
+  2. **Sous 5 jours** : je vous livre votre 1er parcours digitalisé à vos couleurs dans Tandem.
   3. **Semaine suivante** : vous l'ouvrez à 1 ou 2 clients pilotes et on ajuste ensemble.
 - **Contact** : Nom, e-mail, lien Calendly / téléphone.
