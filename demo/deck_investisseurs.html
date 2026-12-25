@@ -1,0 +1,890 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tandem — Deck Investisseurs (Vos projets, en bonne compagnie.)</title>
+  <style>
+    :root {
+      --brand: #0f4c5c;
+      --brand-dark: #09323d;
+      --brand-soft: #e6f2f5;
+      --accent: #059669;
+      --accent-soft: #ecfdf5;
+      --cyan: #38bdf8;
+      --warning: #d97706;
+      --warning-soft: #fffbeb;
+      --danger: #dc2626;
+      --danger-soft: #fef2f2;
+      --slate-900: #0f172a;
+      --slate-700: #334155;
+      --slate-500: #64748b;
+      --slate-200: #e2e8f0;
+      --bg: #f8fafc;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+      background: #0b1120;
+      color: var(--slate-900);
+      height: 100vh;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Top Control Bar */
+    .toolbar {
+      background: rgba(15, 23, 42, 0.95);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 8px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: #cbd5e1;
+      font-size: 13px;
+      flex-shrink: 0;
+      z-index: 20;
+    }
+
+    .toolbar-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .tb-btn {
+      background: rgba(255, 255, 255, 0.08);
+      color: #f8fafc;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      padding: 6px 12px;
+      border-radius: 7px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+
+    .tb-btn:hover { background: rgba(255, 255, 255, 0.16); }
+    .tb-btn.active { background: var(--brand); border-color: var(--cyan); }
+
+    /* Stage */
+    .stage {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px 28px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .slide {
+      display: none;
+      width: 100%;
+      max-width: 1180px;
+      aspect-ratio: 16 / 9;
+      max-height: 100%;
+      background: #ffffff;
+      border-radius: 18px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+      padding: 44px 54px 36px;
+      position: relative;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+    }
+
+    .slide.active { display: flex; }
+
+    .slide-dark {
+      background: linear-gradient(135deg, #0f172a 0%, #0f4c5c 100%);
+      color: #ffffff;
+    }
+
+    .slide-header { margin-bottom: 20px; }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--brand);
+      background: var(--brand-soft);
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .slide-dark .eyebrow {
+      background: rgba(255, 255, 255, 0.14);
+      color: #7dd3fc;
+    }
+
+    h1 {
+      font-size: 44px;
+      line-height: 1.12;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+    }
+
+    h2 {
+      font-size: 30px;
+      line-height: 1.18;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--slate-900);
+    }
+
+    .slide-dark h2 { color: #ffffff; }
+
+    .lead {
+      font-size: 17px;
+      color: var(--slate-500);
+      margin-top: 8px;
+      max-width: 820px;
+      line-height: 1.48;
+    }
+
+    .slide-dark .lead { color: #cbd5e1; }
+
+    .slide-body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .slide-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--slate-500);
+      border-top: 1px solid var(--slate-200);
+      padding-top: 12px;
+      margin-top: 16px;
+    }
+
+    .slide-dark .slide-footer {
+      color: rgba(255, 255, 255, 0.6);
+      border-top-color: rgba(255, 255, 255, 0.14);
+    }
+
+    /* Grids & Cards */
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; }
+    .grid-split { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 26px; align-items: center; }
+
+    .card {
+      background: var(--bg);
+      border: 1px solid var(--slate-200);
+      border-radius: 14px;
+      padding: 20px;
+    }
+
+    .card-white {
+      background: #ffffff;
+      border: 1px solid var(--slate-200);
+      border-radius: 14px;
+      padding: 20px;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
+    }
+
+    .card-highlight {
+      background: var(--brand-soft);
+      border: 1.5px solid var(--brand);
+      border-radius: 14px;
+      padding: 20px;
+    }
+
+    .card-dark-glass {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 14px;
+      padding: 20px;
+    }
+
+    .icon-circle {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: var(--brand-soft);
+      color: var(--brand);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      margin-bottom: 10px;
+    }
+
+    .card h3, .card-white h3, .card-highlight h3 {
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: var(--slate-900);
+    }
+
+    .card p, .card-white p, .card-highlight p {
+      font-size: 13.8px;
+      color: var(--slate-700);
+      line-height: 1.48;
+    }
+
+    .stat-big {
+      font-size: 36px;
+      font-weight: 800;
+      color: var(--brand);
+      line-height: 1.08;
+      margin-bottom: 6px;
+    }
+
+    .pill {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .pill-green { background: var(--accent-soft); color: var(--accent); }
+    .pill-brand { background: var(--brand-soft); color: var(--brand); }
+    .pill-amber { background: var(--warning-soft); color: var(--warning); }
+    .pill-dark { background: #0f172a; color: #7dd3fc; }
+
+    ul.clean { list-style: none; display: flex; flex-direction: column; gap: 9px; }
+    ul.clean li { display: flex; align-items: flex-start; gap: 9px; font-size: 14.5px; color: var(--slate-700); line-height: 1.45; }
+    .check { color: var(--accent); font-weight: 800; }
+
+    /* Flywheel / Steps Strip */
+    .flow-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .flow-step {
+      background: var(--bg);
+      border: 1px solid var(--slate-200);
+      border-top: 4px solid var(--brand);
+      border-radius: 12px;
+      padding: 16px;
+    }
+
+    .flow-num {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: var(--brand);
+      letter-spacing: 0.05em;
+      margin-bottom: 6px;
+    }
+
+    /* Progress bar */
+    .deck-progress {
+      height: 4px;
+      background: rgba(255, 255, 255, 0.12);
+      width: 100%;
+      flex-shrink: 0;
+    }
+
+    .deck-progress-fill {
+      height: 100%;
+      background: var(--cyan);
+      transition: width 0.25s ease;
+    }
+
+    /* Speaker Notes Drawer */
+    .notes-drawer {
+      background: #1e293b;
+      color: #e2e8f0;
+      padding: 12px 24px;
+      font-size: 13.5px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      display: none;
+      flex-shrink: 0;
+    }
+    .notes-drawer.open { display: block; }
+    .notes-label { color: #7dd3fc; font-weight: 700; margin-right: 8px; text-transform: uppercase; font-size: 11px; }
+
+    /* Mobile Responsive */
+    @media (max-width: 900px) {
+      body { height: 100dvh; }
+      .toolbar { padding: 8px 12px; gap: 8px; }
+      .toolbar-title-sub, .toolbar-sep, #btnFullscreen, #btnPrint { display: none; }
+      .tb-btn { padding: 6px 10px; font-size: 12px; }
+      .stage {
+        padding: 10px 10px 14px;
+        align-items: flex-start;
+        overflow-y: auto;
+        -webkit-overflow-scrolling: touch;
+      }
+      .slide {
+        aspect-ratio: auto;
+        max-height: none;
+        min-height: calc(100dvh - 90px);
+        height: auto;
+        padding: 22px 18px 18px;
+        border-radius: 14px;
+        overflow: visible;
+      }
+      .slide-header { margin-bottom: 14px; }
+      h1 { font-size: 27px; line-height: 1.18; }
+      h2 { font-size: 21px; line-height: 1.22; }
+      .lead { font-size: 14.5px; margin-top: 8px; }
+      .grid-4, .grid-3, .grid-2, .grid-split, .flow-strip {
+        grid-template-columns: 1fr;
+        gap: 12px;
+      }
+      .card, .card-white, .card-highlight, .card-dark-glass, .flow-step { padding: 15px; }
+      .stat-big { font-size: 28px; }
+      .slide-cta-box {
+        flex-direction: column;
+        align-items: stretch !important;
+        gap: 12px;
+        text-align: center;
+      }
+      .slide-footer { font-size: 11px; margin-top: 16px; padding-top: 10px; }
+      .notes-drawer { padding: 10px 14px; font-size: 12.5px; }
+    }
+
+    /* Print / Export PDF */
+    @media print {
+      @page { size: landscape; margin: 0; }
+      body { background: #ffffff; height: auto; overflow: visible; display: block; }
+      .toolbar, .deck-progress, .notes-drawer { display: none !important; }
+      .stage { display: block; padding: 0; overflow: visible; }
+      .slide {
+        display: flex !important;
+        width: 100vw;
+        height: 100vh;
+        max-width: none;
+        max-height: none;
+        border-radius: 0;
+        box-shadow: none;
+        page-break-after: always;
+        break-after: page;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Barre de contrôle -->
+  <div class="toolbar">
+    <div class="toolbar-group">
+      <strong style="color: #fff;">Tandem</strong>
+      <span class="toolbar-sep" style="opacity: 0.5;">|</span>
+      <span class="toolbar-title-sub">Investor Deck • Pre-Seed / Seed</span>
+    </div>
+    <div class="toolbar-group">
+      <button class="tb-btn" onclick="prevSlide()">←</button>
+      <span id="slideCounter" style="min-width: 52px; text-align: center; font-weight: 700; color: #fff;">1 / 12</span>
+      <button class="tb-btn" onclick="nextSlide()">→</button>
+      <span class="toolbar-sep" style="opacity: 0.3;">|</span>
+      <button class="tb-btn" id="btnNotes" onclick="toggleNotes()">💬 Notes</button>
+      <button class="tb-btn" id="btnFullscreen" onclick="toggleFullscreen()">⛶ Plein écran</button>
+      <button class="tb-btn" id="btnPrint" onclick="window.print()" style="background: #059669; border-color: #10b981;">📄 Exporter PDF</button>
+    </div>
+  </div>
+
+  <div class="stage">
+
+    <!-- SLIDE 1 : COUVERTURE -->
+    <section class="slide slide-dark active" data-notes="Tandem construit le Waze collaboratif des grands projets de vie et entrepreneuriaux. Nous entrons sur le marché par une niche à très forte valeur — l'immobilier en B2B2C — pour bâtir un actif data et plateforme multi-verticales.">
+      <div class="slide-header" style="margin-top: 18px;">
+        <span class="eyebrow">Tandem — Vos projets, en bonne compagnie.</span>
+        <h1 style="margin-top: 10px; max-width: 860px;">
+          Le « Waze » collaboratif des grands projets de vie et d'entreprise.
+        </h1>
+        <p class="lead" style="margin-top: 16px; font-size: 19px;">
+          Une plateforme IA qui transforme un projet complexe en un parcours vivant de A à B —<br/>
+          avec un Go-To-Market B2B2C discipliné sur l'immobilier pour amorcer l'effet de réseau.
+        </p>
+      </div>
+      <div class="slide-body">
+        <div class="grid-3" style="margin-top: 12px;">
+          <div class="card-dark-glass">
+            <div style="font-size: 11.5px; color: #7dd3fc; font-weight: 700; text-transform: uppercase;">Vision Plateforme</div>
+            <div style="font-size: 15px; font-weight: 600; margin-top: 4px;">L'OS universel du « Point A → Point B »</div>
+          </div>
+          <div class="card-dark-glass">
+            <div style="font-size: 11.5px; color: #7dd3fc; font-weight: 700; text-transform: uppercase;">Marché Tête de Pont</div>
+            <div style="font-size: 15px; font-weight: 600; margin-top: 4px;">Immobilier B2B2C (Chasseurs & Clé en main)</div>
+          </div>
+          <div class="card-dark-glass">
+            <div style="font-size: 11.5px; color: #7dd3fc; font-weight: 700; text-transform: uppercase;">Statut</div>
+            <div style="font-size: 15px; font-weight: 600; margin-top: 4px;">Démo live • Recrutement 10 Pros Fondateurs</div>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span><strong>Tandem</strong> — Investor Deck • Confidentiel</span>
+        <span>01 / 12</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 2 : LE PROBLÈME UNIVERSEL -->
+    <section class="slide" data-notes="Chaque année, des millions de personnes lancent un projet majeur à fort enjeu financier : acheter, rénover, créer une boîte, s'expatrier. Pourtant les outils n'ont pas évolué depuis 15 ans : tout reste statique, fragmenté et solitaire.">
+      <div class="slide-header">
+        <span class="eyebrow">01 • Le Problème</span>
+        <h2>Les grands projets représentent des milliards d'euros… pilotés dans le chaos et la solitude.</h2>
+        <p class="lead">Acheter un bien, rénover, créer son entreprise ou s'expatrier : même friction partout.</p>
+      </div>
+      <div class="slide-body">
+        <div class="grid-3">
+          <div class="card">
+            <div class="icon-circle">🧩</div>
+            <h3>Fragmentation extrême</h3>
+            <p>WhatsApp, Google Drive, Excel, e-mails, PDF et articles génériques : <strong>zéro continuité de l'information</strong>. Les mêmes données sont ressaisies 10 fois auprès de 8 acteurs différents.</p>
+          </div>
+          <div class="card">
+            <div class="icon-circle">⏱️</div>
+            <h3>Délais & budgets à l'aveugle</h3>
+            <p>Les checklists classiques (Notion, Trello) sont <strong>statiques</strong>. Elles ne tiennent pas compte des délais réels du terrain, ni de l'impact en cascade d'un aléa.</p>
+          </div>
+          <div class="card">
+            <div class="icon-circle">🧭</div>
+            <h3>Solitude décisionnelle</h3>
+            <p>À chaque blocage, le porteur de projet ne sait pas s'il doit <strong>faire lui-même</strong>, <strong>se faire accompagner</strong> ou <strong>déléguer</strong> — ni à quel prix juste.</p>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>Tandem • Le Problème</span>
+        <span>02 / 12</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 3 : LA SOLUTION PLATEFORME -->
+    <section class="slide" data-notes="Tandem réunit 4 briques qui n'existent jamais ensemble aujourd'hui : un graphe de données réutilisable, une timeline dynamique pilotée par l'IA, un sélecteur d'action DIY/DWY/DFY, et l'intelligence collective.">
+      <div class="slide-header">
+        <span class="eyebrow">02 • La Solution Tandem</span>
+        <h2>Un moteur unique qui combine IA, continuité de la donnée et force du collectif.</h2>
+      </div>
+      <div class="slide-body">
+        <div class="grid-4">
+          <div class="card-white">
+            <span class="pill pill-brand" style="margin-bottom: 10px;">Brique 1</span>
+            <h3>Passeport Projet</h3>
+            <p>Une donnée saisie à l'étape 1 (adresse, budget, statut, outils) se propage partout : filtrage conditionnel, calculs et briefs pré-remplis.</p>
+          </div>
+          <div class="card-white">
+            <span class="pill pill-brand" style="margin-bottom: 10px;">Brique 2</span>
+            <h3>GPS Dynamique & IA</h3>
+            <p>Recalcul automatique du chemin critique à chaque aléa + extraction IA des dates clés, montants et risques depuis les PDF/e-mails.</p>
+          </div>
+          <div class="card-white">
+            <span class="pill pill-green" style="margin-bottom: 10px;">Brique 3</span>
+            <h3>Choix DIY / DWY / DFY</h3>
+            <p>À chaque étape : <em>Faire soi-même</em> (guides, bonnes questions IA), <em>Être assisté</em> (Pro + cercle) ou <em>Déléguer</em> en 1 clic.</p>
+          </div>
+          <div class="card-highlight">
+            <span class="pill pill-dark" style="margin-bottom: 10px;">Brique 4</span>
+            <h3>Effet Waze (Data)</h3>
+            <p>Chaque parcours terminé calibre les délais réels et budgets réels pour les suivants, avec entraide entre pairs à la même étape.</p>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>Tandem • Architecture Produit</span>
+        <span>03 / 12</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 4 : POURQUOI MAINTENANT -->
+    <section class="slide" data-notes="Pourquoi cette catégorie devient possible et gagnante aujourd'hui ? Trois vagues technologiques et marché convergent simultanément.">
+      <div class="slide-header">
+        <span class="eyebrow">03 • Why Now</span>
+        <h2>Trois vagues structurelles rendent Tandem possible aujourd'hui.</h2>
+      </div>
+      <div class="slide-body">
+        <div class="grid-3">
+          <div class="card">
+            <div class="stat-big">01</div>
+            <h3>Maturité de l'IA structurée</h3>
+            <p>Les LLM permettent enfin d'extraire des <strong>highlights fiables</strong> depuis des documents complexes (compromis, PV d'AG, devis, statuts) et d'adapter un parcours en temps réel à coût marginal quasi nul.</p>
+          </div>
+          <div class="card">
+            <div class="stat-big">02</div>
+            <h3>Explosion de l'accompagnement pro</h3>
+            <p>Chasseurs immo, CGP, architectes d'intérieur, coachs, experts-comptables digitaux : ces indépendants cherchent une <strong>expérience client premium</strong> pour justifier leurs honoraires.</p>
+          </div>
+          <div class="card">
+            <div class="stat-big">03</div>
+            <h3>Limite des outils génériques</h3>
+            <p>Les clients sont saturés des Notion vides et groupes WhatsApp. Ils attendent un <strong>guidage verticalisé, proactif et anti-risque</strong> dès que les montants engagés sont élevés.</p>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>Tandem • Timing Marché</span>
+        <span>04 / 12</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 5 : LE CHEVAL DE TROIE B2B2C -->
+    <section class="slide" data-notes="C'est la clé de notre modèle : lancer une app B2C pure pour les projets de vie est un cimetière à CAC. En vendant aux pros qui accompagnent 20 à 50 clients par an, nos coûts d'acquisition B2C tombent à zéro.">
+      <div class="slide-header">
+        <span class="eyebrow">04 • Modèle d'Acquisition B2B2C</span>
+        <h2>Résoudre le piège du CAC B2C grâce aux professionnels.</h2>
+        <p class="lead">Un particulier achète un bien tous les 8 ans. Un professionnel accompagne 20 à 60 dossiers par an.</p>
+      </div>
+      <div class="slide-body">
+        <div class="flow-strip">
+          <div class="flow-step">
+            <div class="flow-num">1. Le Pro paie</div>
+            <h3 style="font-size: 15px; margin-bottom: 6px;">Passe en charges</h3>
+            <p style="font-size: 13.5px; color: var(--slate-700);">Il s'abonne (79–199 €/mois) pour digitaliser sa méthode, signer plus de mandats et diviser par 2 son temps de suivi.</p>
+          </div>
+          <div class="flow-step">
+            <div class="flow-num">2. Effet de levier</div>
+            <h3 style="font-size: 15px; margin-bottom: 6px;">1 Pro → 30 Clients/an</h3>
+            <p style="font-size: 13.5px; color: var(--slate-700);">Chaque pro embarque tous ses clients dans un cockpit co-brandé <em>« Propulsé par Tandem »</em>.</p>
+          </div>
+          <div class="flow-step">
+            <div class="flow-num">3. Viralité réseau</div>
+            <h3 style="font-size: 15px; margin-bottom: 6px;">1 Dossier → 5 Acteurs</h3>
+            <p style="font-size: 13.5px; color: var(--slate-700);">Conjoint, courtier, notaire, architecte, artisan découvrent Tandem via le cercle et les briefs pré-remplis.</p>
+          </div>
+          <div class="flow-step" style="border-top-color: var(--accent); background: var(--accent-soft);">
+            <div class="flow-num" style="color: var(--accent);">4. Effet Waze</div>
+            <h3 style="font-size: 15px; margin-bottom: 6px;">Data & Marketplace</h3>
+            <p style="font-size: 13.5px; color: var(--slate-700);">Les délais et budgets réels enrichissent la plateforme et alimentent l'apport d'affaires DFY/DWY.</p>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>Tandem • Le Flywheel B2B2C</span>
+        <span>05 / 12</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 6 : GO-TO-MARKET BEACHHEAD (NICHE IMMOBILIER) -->
+    <section class="slide" data-notes="Nous construisons un moteur horizontal, mais nous exécutons avec une discipline chirurgicale sur une 1re niche où la réduction du risque vaut de l'or : l'achat immobilier avec travaux.">
+      <div class="slide-header">
+        <span class="eyebrow">05 • Go-To-Market (Beachhead)</span>
+        <h2>Démarrage ciblé sur l'Immobilier : là où la réduction du risque vaut le plus cher.</h2>
+      </div>
+      <div class="slide-body">
+        <div class="grid-split">
+          <div class="card">
+            <h3>Pourquoi l'Immobilier en verticale n°1 ?</h3>
+            <ul class="clean" style="margin-top: 10px;">
+              <li><span class="check">✓</span> <div><strong>Enjeux financiers massifs</strong> (250 k€ – 1 M€+) : un oubli coûte des dizaines de milliers d'euros.</div></li>
+              <li><span class="check">✓</span> <div><strong>Parcours long & multi-acteurs</strong> (6–18 mois, 8+ intervenants) : la continuité de la donnée est critique.</div></li>
+              <li><span class="check">✓</span> <div><strong>Délégation naturelle (DFY)</strong> : courtier, notaire, diag, artisans, comptable LMNP.</div></li>
+              <li><span class="check">✓</span> <div><strong>ROI immédiat pour le Pro</strong> : 79 €/mois &lt; 1 % d'une commission de chasse (5 k€–15 k€).</div></li>
+            </ul>
+          </div>
+          <div class="card-highlight">
+            <span class="pill pill-brand" style="margin-bottom: 10px;">Séquence d'attaque</span>
+            <h3>1. Chasseurs Immo & Clé en main</h3>
+            <p style="margin-bottom: 12px;">Cible la plus mûre digitalement, qui accompagne l'acheteur de A à Z (souvent à distance).</p>
+            <h3>2. Passerelle Architectes / MOE</h3>
+            <p style="margin-bottom: 12px;">Invités automatiquement sur la phase travaux des dossiers chasseurs → acquisition organique du 2e segment.</p>
+            <div style="background: #fff; padding: 10px 12px; border-radius: 8px; font-size: 13px; font-weight: 600; color: var(--brand);">
+              🚀 Traction en cours : Démo live + programme « 10 Pros Fondateurs » lancé.
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>Tandem • Stratégie Beachhead</span>
+        <span>06 / 12</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 7 : POTENTIEL PLATEFORME MULTI-VERTICALES -->
+    <section class="slide" data-notes="C'est ici que réside le potentiel venture-scale de Tandem : 90 % du moteur technique est agnostique. Une fois la boucle validée en immobilier, nous répliquons le playbook sur tous les grands projets à fort enjeu.">
+      <div class="slide-header">
+        <span class="eyebrow">06 • Potentiel Plateforme</span>
+        <h2>Un moteur agnostique, déployable sur tous les grands projets complexes.</h2>
+        <p class="lead">90 % du cœur produit (Passeport, Timeline, IA, DIY/DWY/DFY, Studio Pro) est réutilisable d'une verticale à l'autre.</p>
+      </div>
+      <div class="slide-body">
+        <div class="grid-4">
+          <div class="card-highlight">
+            <span class="pill pill-green" style="margin-bottom: 8px;">An 1 • Beachhead</span>
+            <h3>Achat Immobilier & Locatif</h3>
+            <p>Chasseurs immo, cabinets clé en main, CGP, courtiers.</p>
+          </div>
+          <div class="card-white">
+            <span class="pill pill-brand" style="margin-bottom: 8px;">An 2 • Expansion</span>
+            <h3>Rénovation & Travaux</h3>
+            <p>Architectes d'intérieur, maîtres d'œuvre, Accompagnateurs Rénov'.</p>
+          </div>
+          <div class="card-white">
+            <span class="pill pill-amber" style="margin-bottom: 8px;">An 2–3 • Scale</span>
+            <h3>Création d'Entreprise</h3>
+            <p>Experts-comptables, avocats, incubateurs, franchises.</p>
+          </div>
+          <div class="card-white" style="border-style: dashed; border-color: var(--brand);">
+            <span class="pill pill-dark" style="margin-bottom: 8px;">An 3+ • Plateforme</span>
+            <h3>Écosystème Ouvert</h3>
+            <p>Expatriation, transmission, mariage : <strong>marketplace de parcours</strong> publiés par des pros & créateurs.</p>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>Tandem • De la Niche à la Plateforme Horizontale</span>
+        <span>07 / 12</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 8 : TAILLE DE MARCHÉ -->
+    <section class="slide" data-notes="Une approche bottom-up réaliste sur notre niche initiale qui suffit déjà à bâtir un business SaaS rentable, avec un potentiel multi-milliards en Europe dès l'ouverture multi-verticales.">
+      <div class="slide-header">
+        <span class="eyebrow">07 • Taille de Marché</span>
+        <h2>Une niche rentable dès le départ, un potentiel européen multi-milliards.</h2>
+      </div>
+      <div class="slide-body">
+        <div class="grid-3">
+          <div class="card-highlight">
+            <span class="pill pill-green" style="margin-bottom: 10px;">SOM • Niche France (An 1–2)</span>
+            <div class="stat-big">35 M€</div>
+            <h3>Pros de l'achat & travaux</h3>
+            <p>~15 000 pros cibles en France (chasseurs, CGP immo, architectes d'intérieur, MOE) × SaaS annuel + apport d'affaires DFY.</p>
+          </div>
+          <div class="card-white">
+            <span class="pill pill-brand" style="margin-bottom: 10px;">SAM • Immobilier & Travaux Europe</span>
+            <div class="stat-big">650 M€</div>
+            <h3>Écosystème Habitat Europe</h3>
+            <p>Extension agences premium, courtiers, réseaux travaux et commissions qualifiées (crédit, assurance, rénovation énergétique).</p>
+          </div>
+          <div class="card-white">
+            <span class="pill pill-dark" style="margin-bottom: 10px;">TAM • Plateforme Multi-Projets</span>
+            <div class="stat-big">5 Md€+</div>
+            <h3>OS des Grands Projets</h3>
+            <p>Marché combiné du SaaS collaboratif B2B2C et de l'intermédiation de services sur les grands projets de vie & entrepreneuriaux.</p>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>Tandem • Opportunité Marché (Approche Bottom-Up)</span>
+        <span>08 / 12</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 9 : MONÉTISATION MULTI-LEVIERS -->
+    <section class="slide" data-notes="Notre modèle aligne nos revenus sur la valeur créée à chaque étape : du SaaS récurrent prévisible dès le jour 1, amplifié par des revenus transactionnels à forte marge sur les étapes DFY/DWY.">
+      <div class="slide-header">
+        <span class="eyebrow">08 • Business Model</span>
+        <h2>Trois moteurs de revenus cumulatifs (SaaS + Marketplace + B2B2C).</h2>
+      </div>
+      <div class="slide-body">
+        <div class="grid-3">
+          <div class="card-white">
+            <span class="pill pill-brand" style="margin-bottom: 10px;">Couche 1 • Récurrent (J1)</span>
+            <h3>SaaS Studio Pro</h3>
+            <p style="margin-bottom: 10px;"><strong>79 € à 199 € HT / mois</strong> par cabinet (déductible en charges pro).</p>
+            <p style="font-size: 13px; color: var(--slate-500);">Revenu prévisible, faible churn grâce aux parcours et dossiers actifs hébergés.</p>
+          </div>
+          <div class="card-highlight">
+            <span class="pill pill-green" style="margin-bottom: 10px;">Couche 2 • Marge (Mois 6+)</span>
+            <h3>Écosystème DFY & DWY</h3>
+            <p style="margin-bottom: 10px;"><strong>Commissions & affiliation</strong> sur les étapes hors périmètre du pro (assurance emprunteur, courtier, énergie, artisans, comptable).</p>
+            <p style="font-size: 13px; color: var(--brand);">Partage de commission optionnel avec le Pro pour maximiser sa rétention.</p>
+          </div>
+          <div class="card-white">
+            <span class="pill pill-amber" style="margin-bottom: 10px;">Couche 3 • Scale (An 2+)</span>
+            <h3>B2C & Grands Comptes</h3>
+            <p style="margin-bottom: 10px;"><strong>Pass Projet B2C</strong> (79 € one-shot) pour particuliers autonomes + <strong>licences marque blanche</strong> (banques, assureurs, réseaux).</p>
+            <p style="font-size: 13px; color: var(--slate-500);">Monétisation directe de l'audience organique SEO.</p>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>Tandem • Modèle Économique</span>
+        <span>09 / 12</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 10 : DÉFENSIBILITÉ (MOATS) -->
+    <section class="slide" data-notes="Pourquoi un gros acteur ou un outil générique comme Notion ne pourra pas nous copier facilement ? Parce que notre valeur se cumule dans la donnée terrain réelle et le réseau d'acteurs.">
+      <div class="slide-header">
+        <span class="eyebrow">09 • Avantage Concurrentiel (Moats)</span>
+        <h2>Quatre barrières à l'entrée qui se renforcent avec chaque projet.</h2>
+      </div>
+      <div class="slide-body">
+        <div class="grid-2">
+          <div class="card">
+            <h3>1. Data Flywheel propriétaire (Effet Waze)</h3>
+            <p>Plus de dossiers traités = des benchmarks de <strong>délais réels</strong> (banques, mairies, travaux) et de <strong>coûts réels au m²</strong> impossibles à répliquer par un nouvel entrant.</p>
+          </div>
+          <div class="card">
+            <h3>2. Graphe de données continu (Passeport Projet)</h3>
+            <p>Contrairement à Notion ou Trello (pages non structurées), notre schéma de données permet l'automatisation réelle des règles conditionnelles et des briefs partenaires.</p>
+          </div>
+          <div class="card">
+            <h3>3. Verrouillage opérationnel B2B</h3>
+            <p>Une fois les templates métier, contenus et partenaires privés du cabinet configurés dans Tandem, l'outil devient le cœur de son expérience client.</p>
+          </div>
+          <div class="card">
+            <h3>4. Boucle d'acquisition organique</h3>
+            <p>Co-branding viral auprès des tiers du dossier + SEO programmatique alimenté par nos statistiques anonymisées (<em>« Délai réel d'un prêt à Lyon »</em>).</p>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>Tandem • Défensibilité Long Terme</span>
+        <span>10 / 12</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 11 : FEUILLE DE ROUTE 18 MOIS -->
+    <section class="slide" data-notes="Notre exécution est ultra-lean : nous construisons vite avec une architecture moderne assistée par agents IA, et nous validons chaque étape par du chiffre d'affaires réel avant de scaler.">
+      <div class="slide-header">
+        <span class="eyebrow">10 • Feuille de Route (18 Mois)</span>
+        <h2>Exécution lean : prouver la traction sur l'immobilier avant d'ouvrir la plateforme.</h2>
+      </div>
+      <div class="slide-body">
+        <div class="grid-3">
+          <div class="card-highlight">
+            <span class="pill pill-green" style="margin-bottom: 10px;">Mois 1 – 3 • En cours</span>
+            <h3>Validation & MVP Live</h3>
+            <ul class="clean" style="margin-top: 8px; gap: 6px;">
+              <li><span class="check">✓</span> <div>Démo interactive live & kit GTM prêts</div></li>
+              <li><span class="check">→</span> <div>Signer <strong>10 Pros Fondateurs</strong> (Chasseurs)</div></li>
+              <li><span class="check">→</span> <div>Lancer MVP Web (Passeport + Timeline + Studio Pro)</div></li>
+            </ul>
+          </div>
+          <div class="card-white">
+            <span class="pill pill-brand" style="margin-bottom: 10px;">Mois 4 – 9 • PMF Immo</span>
+            <h3>Traction & IA Documentaire</h3>
+            <ul class="clean" style="margin-top: 8px; gap: 6px;">
+              <li><span class="check">→</span> <div><strong>50 à 100 cabinets payants</strong> (5–10 k€ MRR)</div></li>
+              <li><span class="check">→</span> <div>Extraction IA (Compromis, PV d'AG, Devis)</div></li>
+              <li><span class="check">→</span> <div>Activation benchmarks délais & communauté</div></li>
+            </ul>
+          </div>
+          <div class="card-white">
+            <span class="pill pill-dark" style="margin-bottom: 10px;">Mois 10 – 18 • Scale</span>
+            <h3>Écosystème & 2e Verticale</h3>
+            <ul class="clean" style="margin-top: 8px; gap: 6px;">
+              <li><span class="check">→</span> <div>Monétisation DFY/DWY (partenaires & affiliation)</div></li>
+              <li><span class="check">→</span> <div>Ouverture <strong>Travaux / Architectes MOE</strong></div></li>
+              <li><span class="check">→</span> <div>Préparation levée Seed & 3e verticale</div></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>Tandem • Roadmap & Jalons Clés</span>
+        <span>11 / 12</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 12 : CONCLUSION & DEMO -->
+    <section class="slide slide-dark" data-notes="Nous construisons une nouvelle catégorie : le standard européen pour accompagner les grands projets sans jamais avancer seul. Je vous propose de tester la démo interactive ensemble dès maintenant.">
+      <div class="slide-header" style="margin-top: 16px;">
+        <span class="eyebrow">Tandem — Vos projets, en bonne compagnie.</span>
+        <h1 style="margin-top: 8px; max-width: 860px;">
+          Construisons le standard de l'accompagnement de projets.
+        </h1>
+        <p class="lead" style="margin-top: 14px;">
+          Une vision plateforme ambitieuse, un Go-To-Market B2B2C pragmatique et rentable,<br/>
+          et un produit déjà tangible aujourd'hui.
+        </p>
+      </div>
+      <div class="slide-body">
+        <div class="slide-cta-box" style="margin-top: 20px; display: flex; align-items: center; justify-content: space-between; background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.2); padding: 20px 26px; border-radius: 14px;">
+          <div>
+            <div style="font-size: 12px; color: #7dd3fc; font-weight: 700; text-transform: uppercase;">Discutons de la suite</div>
+            <div style="font-size: 18px; font-weight: 700; margin-top: 3px;">Tandem • Échange Investisseurs & Démo Produit</div>
+          </div>
+          <a href="index.html" style="background: #ffffff; color: #0f172a; text-decoration: none; padding: 11px 20px; border-radius: 8px; font-weight: 700; font-size: 14px; white-space: nowrap;">
+            Tester la Démo Live →
+          </a>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span><strong>Tandem</strong> — Vos projets, en bonne compagnie.</span>
+        <span>12 / 12</span>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- Notes orateur -->
+  <div id="notesDrawer" class="notes-drawer">
+    <span class="notes-label">Note orateur :</span>
+    <span id="notesText"></span>
+  </div>
+
+  <!-- Barre de progression -->
+  <div class="deck-progress">
+    <div id="progressFill" class="deck-progress-fill" style="width: 8.33%;"></div>
+  </div>
+
+  <script>
+    const slides = Array.from(document.querySelectorAll('.slide'));
+    let current = 0;
+
+    function updateSlide() {
+      slides.forEach((s, i) => s.classList.toggle('active', i === current));
+      document.getElementById('slideCounter').textContent = `${current + 1} / ${slides.length}`;
+      document.getElementById('progressFill').style.width = `${((current + 1) / slides.length) * 100}%`;
+      document.getElementById('notesText').textContent = slides[current].dataset.notes || '';
+      const stage = document.querySelector('.stage');
+      if (stage) stage.scrollTop = 0;
+    }
+
+    function nextSlide() {
+      if (current < slides.length - 1) { current++; updateSlide(); }
+    }
+
+    function prevSlide() {
+      if (current > 0) { current--; updateSlide(); }
+    }
+
+    function toggleNotes() {
+      const d = document.getElementById('notesDrawer');
+      d.classList.toggle('open');
+      document.getElementById('btnNotes').classList.toggle('active', d.classList.contains('open'));
+    }
+
+    function toggleFullscreen() {
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen?.();
+      } else {
+        document.exitFullscreen?.();
+      }
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') { e.preventDefault(); nextSlide(); }
+      if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); prevSlide(); }
+      if (e.key.toLowerCase() === 'n') toggleNotes();
+      if (e.key.toLowerCase() === 'f') toggleFullscreen();
+    });
+
+    // Touch swipe navigation on mobile
+    let touchStartX = 0;
+    let touchStartY = 0;
+    document.addEventListener('touchstart', (e) => {
+      touchStartX = e.changedTouches[0].screenX;
+      touchStartY = e.changedTouches[0].screenY;
+    }, { passive: true });
+
+    document.addEventListener('touchend', (e) => {
+      const dx = e.changedTouches[0].screenX - touchStartX;
+      const dy = e.changedTouches[0].screenY - touchStartY;
+      if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+        if (dx < 0) nextSlide();
+        else prevSlide();
+      }
+    }, { passive: true });
+
+    updateSlide();
+  </script>
+</body>
+</html>
