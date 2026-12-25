@@ -8,7 +8,7 @@ Ce deck de **10 slides** est conçu pour un **appel découverte / démo de 20 mi
 ---
 
 ## Slide 1 — Couverture
-- **Titre** : **Tandem** — Le Cockpit Projet de vos acquéreurs
+- **Titre** : **Tandem** — *Vos projets, en bonne compagnie.* (Le Cockpit Projet de vos acquéreurs)
 - **Sous-titre** : Offrez à chaque client le « Waze » de son achat immobilier. Signez plus de mandats, divisez par 2 le temps de suivi et sécurisez vos dossiers.
 - **Visuel** : Mockup épuré d'une interface web co-brandée (logo d'un cabinet fictif en haut à gauche + timeline claire + jauge budget).
 - *À dire à l'oral* : « Merci pour votre temps. Je ne vais pas vous montrer un CRM de plus, mais une nouvelle façon de piloter et de valoriser l'expérience de vos acquéreurs de A à Z. »

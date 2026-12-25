@@ -1,4 +1,4 @@
-# Posts LinkedIn — Lancement Tandem (Cible : Chasseurs Immo & Investissement Clé en Main)
+# Posts LinkedIn — Lancement Tandem (*Vos projets, en bonne compagnie.*)
 
 Voici **4 posts prêts à publier**, pensés pour être postés sur 2 à 3 semaines afin de créer de la crédibilité, susciter des réactions de chasseurs immobiliers et recruter vos **10 premiers « Pros Fondateurs »**.
 
